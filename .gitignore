@@ -1,0 +1,22 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+
+## Local Azurite data (created automatically when you run azurite)
+__azurite_db*__.json
+__blobstorage__/
+__queuestorage__/
+__tablestorage__/
+
+## App_Data (uploaded/local files created at runtime by the Files page)
+AbcRetail.StorageDemo/App_Data/
+
+## VS / Rider
+.vs/
+.idea/
+
+## OS
+.DS_Store
+Thumbs.db

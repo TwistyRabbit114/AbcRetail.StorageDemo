@@ -1,0 +1,31 @@
+﻿@page
+@model BlobsModel
+@{
+    ViewData["Title"] = "Blob Storage – Product Images";
+}
+<h2>Product Images (Blob Storage)</h2>
+
+<form method="post" enctype="multipart/form-data">
+    <input type="file" asp-for="Upload" accept="image/*" required />
+    <button type="submit">Upload</button>
+</form>
+
+<div>
+    <h4>Images</h4>
+    @if (Model.ImageUris.Count == 0)
+    {
+        <p>No images yet.</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (var uri in Model.ImageUris)
+            {
+                <li>
+                    <img src="@uri" alt="img" style="max-height:120px" />
+                    <div>@uri.Segments.Last()</div>
+                </li>
+            }
+        </ul>
+    }
+</div>

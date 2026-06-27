@@ -1,0 +1,26 @@
+﻿@page
+@model FilesModel
+@{
+    ViewData["Title"] = "Files – Dummy Contracts";
+}
+<h2>Local File Storage – Contracts</h2>
+
+<form method="post" enctype="multipart/form-data">
+    <input type="file" asp-for="Upload" required />
+    <button type="submit">Upload Contract</button>
+</form>
+
+<h4>Files in 'contracts' folder</h4>
+@if (Model.Files.Count == 0)
+{
+    <p>No files yet.</p>
+}
+else
+{
+    <ul>
+        @foreach (var f in Model.Files)
+        {
+            <li>@f</li>
+        }
+    </ul>
+}

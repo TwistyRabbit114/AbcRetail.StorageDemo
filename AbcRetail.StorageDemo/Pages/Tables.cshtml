@@ -1,0 +1,60 @@
+﻿@page
+@model TablesModel
+@{
+    ViewData["Title"] = "Tables – Customers & Products";
+}
+<h2>Azure Tables</h2>
+
+<h3>Add Customer</h3>
+<form method="post" asp-page-handler="AddCustomer">
+    <input asp-for="NewCustomer.FirstName" placeholder="First name" required />
+    <input asp-for="NewCustomer.LastName" placeholder="Last name" required />
+    <input asp-for="NewCustomer.Email" placeholder="Email" required />
+    <input asp-for="NewCustomer.City" placeholder="City" required />
+    <button type="submit">Add Customer</button>
+</form>
+
+<h4>Customers (at least 5)</h4>
+<table>
+    <thead><tr><th>Name</th><th>Email</th><th>City</th><th>RowKey</th></tr></thead>
+    <tbody>
+        @foreach (var c in Model.Customers)
+        {
+            <tr>
+                <td>@c.FirstName @c.LastName</td>
+                <td>@c.Email</td>
+                <td>@c.City</td>
+                <td>@c.RowKey</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<hr />
+
+<h3>Add Product</h3>
+<form method="post" asp-page-handler="AddProduct">
+    <input asp-for="NewProduct.RowKey" placeholder="SKU (RowKey) e.g. SKU-1234" />
+    <input asp-for="NewProduct.Name" placeholder="Name" required />
+    <input asp-for="NewProduct.Price" placeholder="Price" type="number" step="0.01" required />
+    <input asp-for="NewProduct.Stock" placeholder="Stock" type="number" required />
+    <input asp-for="NewProduct.ImageBlobName" placeholder="Image blob filename (optional)" />
+    <button type="submit">Add / Upsert Product</button>
+</form>
+
+<h4>Products (at least 5)</h4>
+<table>
+    <thead><tr><th>SKU</th><th>Name</th><th>Price</th><th>Stock</th><th>Image</th></tr></thead>
+    <tbody>
+        @foreach (var p in Model.Products)
+        {
+            <tr>
+                <td>@p.RowKey</td>
+                <td>@p.Name</td>
+                <td>@p.Price</td>
+                <td>@p.Stock</td>
+                <td>@p.ImageBlobName</td>
+            </tr>
+        }
+    </tbody>
+</table>

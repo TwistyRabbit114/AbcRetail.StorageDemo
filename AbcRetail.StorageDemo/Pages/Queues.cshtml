@@ -1,0 +1,27 @@
+﻿@page
+@model QueuesModel
+@{
+    ViewData["Title"] = "Queues – Order Processing";
+}
+<h2>Order Processing Queue</h2>
+
+<form method="post" asp-page-handler="Enqueue">
+    <input asp-for="Sku" placeholder="SKU" required />
+    <input asp-for="ImageName" placeholder="image file name" required />
+    <button type="submit">Enqueue Order Message</button>
+</form>
+
+<h4>Peeked Messages</h4>
+@if (Model.Peeked.Count == 0)
+{
+    <p>No messages found.</p>
+}
+else
+{
+    <ol>
+        @foreach (var m in Model.Peeked)
+        {
+            <li><code>@m</code></li>
+        }
+    </ol>
+}
